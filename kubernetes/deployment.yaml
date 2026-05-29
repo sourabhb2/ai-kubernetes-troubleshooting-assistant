@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-analyzer
+  namespace: ai-troubleshooting
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: ai-analyzer
+
+  template:
+    metadata:
+      labels:
+        app: ai-analyzer
+
+    spec:
+      containers:
+      - name: ai-analyzer
+        image: sourabh85/ai-analyzer:latest
+
+        ports:
+        - containerPort: 5000
